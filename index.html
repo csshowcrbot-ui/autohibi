@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoHibi 預約小管家｜LINE 自動預約與 24H 防放鳥提醒</title>
+  <meta name="description" content="專為台灣美業工作室與自費醫療診所設計的 LINE 預約＋防放鳥提醒小工具。客人免下載 App，預約前 24 小時自動推播確認，月費 NT$490 救回一位客人就回本。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-industry="beauty">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge" id="brandIcon">✦</span>
+        <span>AutoHibi 預約小管家</span>
+      </a>
+
+      <div class="industry-switcher" role="tablist" aria-label="切換產業示範">
+        <button class="switch-btn active" data-switch="beauty" type="button">💅 美業工作室版</button>
+        <button class="switch-btn" data-switch="medical" type="button">🩺 自費醫療／物理治療版</button>
+      </div>
+
+      <a href="#early-bird" class="nav-cta">搶先登記早鳥名額</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Interactive LINE LIFF Phone Simulator -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill" id="heroPill">✨ 專為台灣美甲・美睫・霧眉・個人工作室打造</div>
+          <h1 id="heroTitle">別再讓<span>臨時放鳥</span>吃掉獲利，LINE 內自動預約＋24H 提醒</h1>
+          <p class="hero-sub" id="heroSub">
+            客人不用下載 App、不用記密碼，在您的 LINE 官方帳號裡 30 秒選時段完成預約。系統在預約前 24 小時自動發送 LINE 確認卡，一鍵防放鳥，下班後終於不用再熬夜回訊息對時間。
+          </p>
+
+          <div class="hero-actions">
+            <a href="#early-bird" class="btn btn-primary">免費鎖定創始早鳥價 NT$490/月</a>
+            <a href="#roi" class="btn btn-secondary">算算看每月少虧多少錢 ↓</a>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-item"><span class="trust-check">✓</span> 客人免下載 App</div>
+            <div class="trust-item"><span class="trust-check">✓</span> 不綁年約・隨時可停</div>
+            <div class="trust-item"><span class="trust-check">✓</span> 10 分鐘完成 LINE 串接</div>
+          </div>
+        </div>
+
+        <!-- Interactive Phone Demo -->
+        <div class="phone-wrapper">
+          <div class="demo-tabs">
+            <button class="demo-tab active" data-demo="book" type="button">1. 客人 LINE 預約</button>
+            <button class="demo-tab" data-demo="remind" type="button">2. 防放鳥自動提醒</button>
+            <button class="demo-tab" data-demo="boss" type="button">3. 老闆今日看板</button>
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-header" id="phoneHeader">
+                <div>
+                  <div class="phone-header-title" id="phoneTitle">Lumi 美甲工作室</div>
+                  <div class="phone-header-sub" id="phoneSub">LINE 線上預約（免登入）</div>
+                </div>
+                <span class="phone-badge" id="phoneBadge">LIFF 互動體驗</span>
+              </div>
+
+              <div class="phone-body" id="phoneBody">
+                <!-- Panel 1: Customer Booking -->
+                <div class="demo-panel active" id="panel-book">
+                  <div class="step-label">步驟 1：選擇預約項目</div>
+                  <div class="service-list" id="serviceList"></div>
+
+                  <div class="step-label">步驟 2：選擇明日可約時段</div>
+                  <div class="slot-grid" id="slotGrid"></div>
+
+                  <div class="step-label">步驟 3：填寫稱呼（LINE 自動帶入）</div>
+                  <input class="phone-input" id="demoCustomerName" type="text" value="林小姐" placeholder="您的稱呼" />
+
+                  <button class="phone-submit" id="btnDemoBook" type="button">確認 LINE 預約並查看自動提醒 →</button>
+                </div>
+
+                <!-- Panel 2: LINE Reminder -->
+                <div class="demo-panel" id="panel-remind">
+                  <div class="line-time">預約前 24 小時・系統自動推播</div>
+                  <div class="line-card">
+                    <div class="line-card-top" id="remindCardTop">⏰ 明日預約提醒｜Lumi 美甲工作室</div>
+                    <div class="line-card-body">
+                      <p id="remindGreeting">林小姐您好！提醒您明天有一筆預約，期待與您見面：</p>
+                      <div class="line-kv"><span>預約項目</span><span id="remindService">單色凝膠＋他店卸甲</span></div>
+                      <div class="line-kv"><span>預約時間</span><span id="remindSlot">明天 14:00</span></div>
+                      <div class="line-kv"><span>預計費用</span><span id="remindPrice">NT$1,400</span></div>
+                      <div class="line-kv"><span>防放鳥規則</span><span>改期請提前 12 小時通知</span></div>
+                    </div>
+                    <div class="line-actions">
+                      <button class="line-btn line-btn-ok" id="btnLineConfirm" type="button">✓ 沒問題，會準時到</button>
+                      <button class="line-btn line-btn-reschedule" id="btnLineReschedule" type="button">申請改期</button>
+                    </div>
+                  </div>
+                  <div class="line-reply" id="lineReplyBubble"></div>
+                  <button class="phone-submit" id="btnGoBoss" type="button" style="background: #1c1917;">切換看老闆後台同步狀態 →</button>
+                </div>
+
+                <!-- Panel 3: Boss Dashboard -->
+                <div class="demo-panel" id="panel-boss">
+                  <div class="kpi-mini-grid">
+                    <div class="kpi-mini">
+                      <div class="kpi-mini-num" id="bossCount">3 筆</div>
+                      <div class="kpi-mini-label">明日預約總數</div>
+                    </div>
+                    <div class="kpi-mini">
+                      <div class="kpi-mini-num" id="bossConfirmed">100%</div>
+                      <div class="kpi-mini-label">已回覆會準時到</div>
+                    </div>
+                  </div>
+
+                  <div class="step-label">明日排程即時狀態（LINE 同步）</div>
+                  <div id="bossBookingList" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+                  <div style="font-size:0.76rem;color:var(--text-muted);background:#fff;padding:10px;border-radius:10px;border:1px dashed var(--border);">
+                    💡 只要有客人按「改期」，系統會立刻標記空檔，讓您一鍵通知候補名單補位！
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="painHeading">您是不是每天都在處理這 3 件耗神的事？</h2>
+          <p>大型系統太貴又複雜，純手動接單又太累。AutoHibi 只專注把「預約＋防放鳥」做到最順手。</p>
+        </div>
+        <div class="cards-3" id="painCards"></div>
+      </div>
+    </section>
+
+    <!-- ROI Calculator -->
+    <section class="section" id="roi">
+      <div class="container">
+        <div class="section-header">
+          <h2>放鳥損失計算機：救回 1 位客人就倒賺</h2>
+          <p>拖動滑桿看看您每個月因為「客人忘記／臨時放鳥」少賺了多少營收：</p>
+        </div>
+
+        <div class="roi-box">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="ticketSlider">平均客單價</label>
+                <span id="ticketVal">NT$1,500</span>
+              </div>
+              <input type="range" id="ticketSlider" min="600" max="5000" step="100" value="1500" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="noshowSlider">每月被臨時放鳥／忘記預約次數</label>
+                <span id="noshowVal">3 次</span>
+              </div>
+              <input type="range" id="noshowSlider" min="1" max="15" step="1" value="3" />
+            </div>
+
+            <div class="slider-group" style="margin-bottom: 0;">
+              <div class="slider-label">
+                <label for="msgSlider">每週手動敲時間、回覆改期耗時</label>
+                <span id="msgVal">4 小時</span>
+              </div>
+              <input type="range" id="msgSlider" min="1" max="15" step="1" value="4" />
+            </div>
+          </div>
+
+          <div class="roi-result">
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-muted);">您目前每月潛在放鳥損失</div>
+            <div class="roi-big" id="lossTotal">NT$4,500 / 月</div>
+            <p class="roi-note" id="roiSummary">
+              搭配 AutoHibi 早鳥版（NT$490/月），只要 24H 自動提醒幫您救回 <strong>1 位客人</strong>，投資報酬率就超過 <strong>3 倍</strong>，同時每月省下約 <strong>16 小時</strong>私訊對時間！
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <h2>透明親民定價，沒有年約陷阱</h2>
+          <p>專為台灣個人工作室與小型自費診所設計，不用花大錢買用不到的複雜 POS 功能。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3>輕量體驗版</h3>
+            <div class="price-num">NT$0 <small>/ 月</small></div>
+            <p style="font-size:0.88rem;color:var(--text-muted);">適合剛起步、想先體驗 LINE 自動預約流程的店家</p>
+            <ul class="feature-list">
+              <li>每月最高 20 筆 LINE 線上預約</li>
+              <li>專屬 LINE LIFF 預約頁面（免下載 App）</li>
+              <li>預約成功即時自動確認訊息</li>
+              <li>免綁信用卡，隨時升級</li>
+            </ul>
+            <a href="#early-bird" class="btn btn-secondary" style="width:100%;">先登記免費體驗</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="price-tag">🔥 限量前 20 名創始價</span>
+            <h3>創始店主早鳥版</h3>
+            <div class="price-strike">正式定價 NT$790 / 月</div>
+            <div class="price-num">NT$490 <small>/ 月（終身鎖價）</small></div>
+            <p style="font-size:0.88rem;color:var(--text-muted);">上線前登記即享 14 天全功能免費試用＋終身早鳥折扣</p>
+            <ul class="feature-list">
+              <li><strong>無限筆數</strong> LINE 線上預約與排班設定</li>
+              <li><strong>預約前 24H 自動 LINE 防放鳥提醒</strong>（一鍵確認／改期）</li>
+              <li>一鍵查看客人歷史爽約次數（防雷標記）</li>
+              <li>療程／施作後自動關懷＆到期回訪提醒</li>
+              <li>開發者 1 對 1 協助免費完成 LINE 串接</li>
+            </ul>
+            <a href="#early-bird" class="btn btn-primary" style="width:100%;">立即鎖定早鳥名額</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lead Capture Validation Form -->
+    <section class="section" id="early-bird">
+      <div class="container">
+        <div class="section-header">
+          <h2>搶先登記創始早鳥試用（免費不收費）</h2>
+          <p>目前正在招募首批 20 位台灣美業／自費醫療夥伴共同打磨功能。填寫表單僅需 30 秒，上線即免費協助您導入！</p>
+        </div>
+
+        <div class="form-card">
+          <form id="leadForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="fIndustry">您的店家／診所類型 *</label>
+                <select id="fIndustry" required>
+                  <option value="美業（美甲／美睫／霧眉／護膚）">美業（美甲／美睫／霧眉／護膚）</option>
+                  <option value="自費醫療（物理治療／徒手／運動醫學）">自費醫療（物理治療／徒手／運動醫學）</option>
+                  <option value="牙科／中醫／醫美診所">牙科／中醫／醫美診所</option>
+                  <option value="其他預約制個人工作室">其他預約制個人工作室</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fVolume">目前每月大約預約筆數 *</label>
+                <select id="fVolume" required>
+                  <option value="30 筆以下">30 筆以下</option>
+                  <option value="30–100 筆" selected>30–100 筆</option>
+                  <option value="100–300 筆">100–300 筆</option>
+                  <option value="300 筆以上">300 筆以上</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="fName">您的稱呼／店名 *</label>
+                <input id="fName" type="text" required placeholder="例如：安安／Lumi 美甲" />
+              </div>
+              <div class="field">
+                <label for="fContact">聯絡方式（LINE ID 或 Email）*</label>
+                <input id="fContact" type="text" required placeholder="方便寄送試用連結給您" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fWilling">若下個月上線，您對早鳥價 NT$490/月 的意願是？ *</label>
+              <select id="fWilling" required>
+                <option value="非常需要，願意直接搶先試用並鎖定 NT$490 早鳥價">非常需要，願意直接搶先試用並鎖定 NT$490 早鳥價</option>
+                <option value="有興趣，想先用免費版試試看順不順手">有興趣，想先用免費版試試看順不順手</option>
+                <option value="目前已有系統，但太貴想觀望比較">目前已有系統，但太貴想觀望比較</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fPain">您目前在預約或防放鳥上最困擾的一件事？（選填）</label>
+              <textarea id="fPain" rows="3" placeholder="例如：客人常忘記預約時間、一直私訊問哪天有空、或是需要收訂金功能..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width:100%;">送出早鳥登記（保留 14 天免費試用）</button>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <h3 style="margin-bottom:6px;">🎉 登記成功！已為您保留創始早鳥名額</h3>
+            <p style="font-size:0.9rem;">我們將在 24 小時內透過您留下的聯絡方式與您聯繫，並優先依您的痛點調整功能。</p>
+            <button class="btn btn-secondary" id="btnResetForm" type="button" style="margin-top:14px;padding:8px 16px;font-size:0.85rem;">再填寫一筆測試</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© 2026 AutoHibi 預約小管家｜台灣獨立開發・專注解決預約制小商家痛點</div>
+      <button class="founder-trigger" id="btnOpenLeads" type="button">站長驗證後台（檢視本機收集名單 / 匯出 CSV）</button>
+    </div>
+  </footer>
+
+  <!-- Founder Lead Viewer Modal -->
+  <div class="modal-backdrop" id="leadsModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>📊 本機驗證名單（測試／面對面展示用）</h3>
+        <button class="btn btn-secondary" id="btnCloseLeads" type="button" style="padding:6px 12px;font-size:0.82rem;">關閉</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
+        正式部署線上時，只需在 <code>app.js</code> 填入免費的 Formspree / Google Apps Script 網址，所有外部客戶登記就會自動送到您的信箱或 Google Sheet。
+      </p>
+      <div id="leadsTableContainer"></div>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button class="btn btn-primary" id="btnExportCsv" type="button" style="padding:9px 16px;font-size:0.85rem;">匯出 CSV</button>
+        <button class="btn btn-secondary" id="btnClearLeads" type="button" style="padding:9px 16px;font-size:0.85rem;">清空本機測試資料</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
